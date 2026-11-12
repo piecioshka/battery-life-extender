@@ -36,7 +36,12 @@ test("uses the isolated data folder", async () => {
 test("shows the version in a 40 px top bar", async () => {
   const topbar = page.locator(".topbar");
 
-  await expect(topbar.locator("#app-version")).toHaveText(version);
+  const label = topbar.locator("#app-version");
+
+  await expect(label).toHaveText(`v${version}`);
+  await expect(label).toHaveText(/^v\d+\.\d+\.\d+/);
+  // The version sits right after the app name.
+  await expect(topbar.locator(".logo + .topbar-version")).toHaveCount(1);
   await expect(topbar.getByRole("heading", { level: 1 })).toHaveText(
     "Battery Life Extender",
   );
@@ -51,7 +56,8 @@ test("ends the settings with Data, Uninstall and About", async () => {
     "Uninstall",
     "About",
   ]);
-  await expect(page.locator("#about-version")).toHaveText(version);
+  await expect(page.locator("#about-version")).toHaveText(`v${version}`);
+  await expect(page.locator("#about-version")).toHaveText(/^v\d+\.\d+\.\d+/);
   await expect(page.locator("#about-build")).toHaveText(
     /^[0-9a-f]{7,} \(\d{4}-\d{2}-\d{2} \d{2}:\d{2}\)$/,
   );

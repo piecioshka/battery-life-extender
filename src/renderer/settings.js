@@ -36,8 +36,10 @@ async function renderLocations() {
 }
 
 function renderInfo(info) {
-  byId("app-version").textContent = info.version;
-  byId("about-version").textContent = info.version;
+  // The version always carries the `v` prefix, e.g. `v1.2.3`.
+  const version = `v${info.version}`;
+  byId("app-version").textContent = version;
+  byId("about-version").textContent = version;
   byId("about-build").textContent = info.build ?? "unknown";
   byId("uninstall-button").disabled = !info.canUninstall;
   byId("uninstall-hint").hidden = info.canUninstall;
