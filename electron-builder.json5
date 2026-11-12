@@ -6,7 +6,16 @@
   // Releases are created by the CI release job from the uploaded artifacts,
   // never by electron-builder itself (it would publish from a tag build).
   publish: null,
-  files: ["!**/*.test.js", "!screenshots/**", "!tmp/**", "!README.md"],
+  files: [
+    "!**/*.test.js",
+    "!e2e/**",
+    "!scripts/**",
+    "!screenshots/**",
+    "!tmp/**",
+    "!playwright.config.js",
+    "!README.md",
+    "!CONTRIBUTING.md",
+  ],
   mac: {
     target: [
       { target: "dmg", arch: ["arm64", "x64"] },

@@ -23,7 +23,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Electron's sandbox needs unprivileged user namespaces, which the
+      # runner's AppArmor profile restricts.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The end-to-end tests start Electron, which needs a display on Linux.
+      - run: xvfb-run --auto-servernum npm run ci
         env:
-          # The tests never start Electron, so skip downloading its binary.
-          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
-      - run: npm run ci
+          CI: true
