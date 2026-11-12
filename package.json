@@ -18,6 +18,7 @@
     "prebuild:mac": "node scripts/build-info.mjs",
     "build": "npm run build:mac",
     "build:mac": "electron-builder --mac",
+    "install:app": "./scripts/install-app.sh",
     "test": "node --test \"src/**/*.test.js\"",
     "e2e": "playwright test",
     "format": "prettier --write .",
