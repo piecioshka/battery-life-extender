@@ -1,0 +1,188 @@
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#f5f5f7, #1e1e20);
+  --surface: light-dark(#ffffff, #2a2a2d);
+  --border: light-dark(#d8d8dd, #3d3d42);
+  --text: light-dark(#1d1d1f, #f2f2f4);
+  --muted: light-dark(#6b6b72, #a0a0a8);
+  --danger: light-dark(#c62828, #ff6b6b);
+  --danger-tint: light-dark(#fdecec, #40262a);
+  --control-height: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font:
+    13px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    sans-serif;
+  cursor: default;
+  user-select: none;
+}
+
+/* A desktop app has no Tab navigation, so no focus rings either. */
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+  /* Room for the traffic lights on the left. */
+  padding: 0 12px 0 80px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.topbar-version {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px 24px;
+  overflow-y: auto;
+}
+
+.page-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.section {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section-text {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.section-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.locations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.location-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button {
+  flex: none;
+  height: var(--control-height);
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--background);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: var(--danger-tint);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 6px 0 0;
+}
+
+.about-label {
+  color: var(--muted);
+}
+
+.about-value {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}

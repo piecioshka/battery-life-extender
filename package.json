@@ -15,9 +15,10 @@
   "main": "index.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --mac",
+    "prebuild:mac": "node scripts/build-info.mjs",
+    "build": "npm run build:mac",
     "build:mac": "electron-builder --mac",
-    "test": "node --test",
+    "test": "node --test \"src/**/*.test.js\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "npm run format:check && npm test",

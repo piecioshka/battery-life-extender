@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+    />
+    <title>Battery Life Extender Settings</title>
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 class="logo">
+        <img class="logo-icon" src="../../icons/app-icon.png" alt="" />
+        Battery Life Extender
+      </h1>
+      <span class="topbar-version" id="app-version"></span>
+    </header>
+
+    <main class="main">
+      <h2 class="page-title">Settings</h2>
+
+      <section class="section" id="data-section">
+        <h3 class="section-title">Data</h3>
+        <p class="section-text">
+          The app keeps no data of its own. Everything below stays on this
+          computer: the app itself and the files macOS and Electron keep for it.
+        </p>
+        <ul class="locations" id="locations"></ul>
+      </section>
+
+      <section class="section" id="uninstall-section">
+        <h3 class="section-title">Uninstall</h3>
+        <p class="section-text">
+          Moves the app with its settings and caches to the Trash, in one dated
+          folder, and quits.
+        </p>
+        <button
+          type="button"
+          class="button button-danger"
+          id="uninstall-button"
+          disabled
+        >
+          Uninstall…
+        </button>
+        <p class="section-hint" id="uninstall-hint" hidden>
+          Available only in the installed app.
+        </p>
+      </section>
+
+      <section class="section" id="about-section">
+        <h3 class="section-title">About</h3>
+        <dl class="about">
+          <dt class="about-label">Version</dt>
+          <dd class="about-value" id="about-version"></dd>
+          <dt class="about-label">Build</dt>
+          <dd class="about-value" id="about-build"></dd>
+        </dl>
+      </section>
+    </main>
+
+    <script src="./settings.js"></script>
+  </body>
+</html>

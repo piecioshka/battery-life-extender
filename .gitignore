@@ -3,4 +3,7 @@ npm-debug.log
 
 dist/
 
+# Written before packaging by scripts/build-info.mjs
+src/build-info.json
+
 tmp/
