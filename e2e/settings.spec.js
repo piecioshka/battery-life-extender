@@ -49,6 +49,32 @@ test("shows the version in a 40 px top bar", async () => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 });
 
+test("centers everything in the top bar vertically", async () => {
+  const offsets = await page.evaluate(() => {
+    const bar = document.querySelector(".topbar").getBoundingClientRect();
+    const middle = bar.top + bar.height / 2;
+    return [...document.querySelectorAll(".topbar *")]
+      .map((element) => ({ element, box: element.getBoundingClientRect() }))
+      .filter(({ box }) => box.width > 0 && box.height > 0)
+      .map(({ element, box }) => ({
+        name: element.id || element.className || element.tagName,
+        offset: Math.abs(box.top + box.height / 2 - middle),
+      }));
+  });
+
+  expect(offsets.map(({ name }) => name)).toEqual([
+    "logo",
+    "logo-icon",
+    "app-version",
+  ]);
+  for (const { name, offset } of offsets) {
+    expect(
+      offset,
+      `${name} is off the middle of the top bar`,
+    ).toBeLessThanOrEqual(1);
+  }
+});
+
 test("ends the settings with Data, Uninstall and About", async () => {
   await expect(page.getByRole("heading", { level: 2 })).toHaveText("Settings");
   await expect(page.getByRole("heading", { level: 3 })).toHaveText([
