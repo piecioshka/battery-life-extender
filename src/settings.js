@@ -16,6 +16,7 @@ const {
   uninstallTargets,
 } = require("./app-info");
 const { HEADLESS, DATA_DIR } = require("./env");
+const { isAvailable, isOpenAtLogin, setOpenAtLogin } = require("./login-item");
 
 const TOPBAR_HEIGHT = 40;
 const TRAFFIC_LIGHTS_HEIGHT = 14;
@@ -34,6 +35,7 @@ function appInfo() {
     version: app.getVersion(),
     build,
     canUninstall: installedBundle() !== null,
+    canOpenAtLogin: isAvailable(),
   };
 }
 
@@ -110,7 +112,7 @@ async function uninstall() {
   const isolated = DATA_DIR !== null;
   if (!isolated) {
     // The login item belongs to the real install and would outlive the app.
-    app.setLoginItemSettings({ openAtLogin: false });
+    setOpenAtLogin(false);
   }
   const dataDir = app.getPath("userData");
   const targets = uninstallTargets({
@@ -137,7 +139,14 @@ async function uninstall() {
 }
 
 function registerIpc() {
-  const operations = { appInfo, locations, revealLocation, uninstall };
+  const operations = {
+    appInfo,
+    locations,
+    revealLocation,
+    uninstall,
+    openAtLogin: isOpenAtLogin,
+    setOpenAtLogin,
+  };
   for (const [name, operation] of Object.entries(operations)) {
     ipcMain.handle(`settings:${name}`, (_event, arg) => operation(arg));
   }

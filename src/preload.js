@@ -6,5 +6,8 @@ contextBridge.exposeInMainWorld("api", {
   locations: () => ipcRenderer.invoke("settings:locations"),
   revealLocation: (target) =>
     ipcRenderer.invoke("settings:revealLocation", target),
+  openAtLogin: () => ipcRenderer.invoke("settings:openAtLogin"),
+  setOpenAtLogin: (enabled) =>
+    ipcRenderer.invoke("settings:setOpenAtLogin", enabled),
   uninstall: () => ipcRenderer.invoke("settings:uninstall"),
 });

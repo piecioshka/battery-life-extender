@@ -21,11 +21,28 @@
     <main class="main">
       <h2 class="page-title">Settings</h2>
 
+      <section class="section" id="general-section">
+        <h3 class="section-title">General</h3>
+        <label class="check">
+          <input
+            type="checkbox"
+            class="check-input"
+            id="open-at-login"
+            disabled
+          />
+          <span>Open at login</span>
+        </label>
+        <p class="section-hint" id="open-at-login-hint" hidden>
+          Available only in the installed app.
+        </p>
+      </section>
+
       <section class="section" id="data-section">
         <h3 class="section-title">Data</h3>
         <p class="section-text">
-          The app keeps no data of its own. Everything below stays on this
-          computer: the app itself and the files macOS and Electron keep for it.
+          Apart from an empty marker of the first launch, the app keeps no data
+          of its own. Everything below stays on this computer: the app itself
+          and the files macOS and Electron keep for it.
         </p>
         <ul class="locations" id="locations"></ul>
       </section>

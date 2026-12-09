@@ -18,7 +18,7 @@ if (DATA_DIR) {
 }
 
 const { verify } = require("./src/logic");
-const { setup: autoStart } = require("./src/auto-launcher");
+const { initLoginItem } = require("./src/login-item");
 const { setup: setupTray } = require("./src/tray");
 const { registerIpc, openSettings } = require("./src/settings");
 
@@ -51,11 +51,8 @@ async function main() {
 
   setupTray();
 
-  // For production version
-  if (app.isPackaged) {
-    // Best advantage will be when app is running after restart
-    autoStart();
-  }
+  // The installed app opens at login unless the user turned it off.
+  initLoginItem();
 
   if (app.isInApplicationsFolder?.()) {
     console.log("App is in /Applications/ folder");

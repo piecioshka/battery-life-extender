@@ -45,12 +45,33 @@ function renderInfo(info) {
   byId("uninstall-hint").hidden = info.canUninstall;
 }
 
+async function renderOpenAtLogin(available) {
+  const checkbox = byId("open-at-login");
+  checkbox.disabled = !available;
+  byId("open-at-login-hint").hidden = available;
+  checkbox.checked = available ? await bridge.openAtLogin() : false;
+}
+
+async function refresh() {
+  const info = await bridge.appInfo();
+  renderInfo(info);
+  await renderOpenAtLogin(info.canOpenAtLogin);
+}
+
 async function init() {
   disableTabNavigation();
   byId("uninstall-button").addEventListener("click", () => bridge.uninstall());
-  // The list can change while the window stays in the background.
-  window.addEventListener("focus", renderLocations);
-  renderInfo(await bridge.appInfo());
+  byId("open-at-login").addEventListener("change", async (event) => {
+    // Shows what the system accepted, not what was clicked.
+    event.target.checked = await bridge.setOpenAtLogin(event.target.checked);
+  });
+  // The list and "Open at login" (System Settings) can change while the
+  // window stays in the background.
+  window.addEventListener("focus", () => {
+    void renderLocations();
+    void refresh();
+  });
+  await refresh();
   await renderLocations();
   document.body.dataset.ready = "true";
 }

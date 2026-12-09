@@ -78,6 +78,7 @@ test("centers everything in the top bar vertically", async () => {
 test("ends the settings with Data, Uninstall and About", async () => {
   await expect(page.getByRole("heading", { level: 2 })).toHaveText("Settings");
   await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    "General",
     "Data",
     "Uninstall",
     "About",
@@ -128,6 +129,19 @@ test("refuses to uninstall a development run", async () => {
   );
 
   expect(outcome).toContain("Only the packaged app can uninstall itself");
+  expect(await systemCalls(app)).toEqual([]);
+});
+
+test("Open at login is off in a development run and never touches the login items", async () => {
+  const checkbox = page.getByRole("checkbox", { name: "Open at login" });
+
+  await expect(checkbox).toBeDisabled();
+  await expect(checkbox).not.toBeChecked();
+  await expect(page.locator("#open-at-login-hint")).toBeVisible();
+
+  const state = await page.evaluate(() => window.api.setOpenAtLogin(true));
+
+  expect(state).toBe(false);
   expect(await systemCalls(app)).toEqual([]);
 });
 

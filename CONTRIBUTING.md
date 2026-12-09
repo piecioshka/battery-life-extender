@@ -15,7 +15,7 @@ npm start
 `npm start` runs the app from the terminal with debug logs (the battery is checked every 60 seconds).
 
 > [!NOTE]
-> Since Electron 42 macOS shows notifications only from a signed app. The Electron binary behind `npm start` is unsigned, so its notifications fail silently. To see them, build the app and open the ad-hoc signed `dist/mac-arm64/Battery Life Extender.app`. The packaged app registers itself as a login item: remove it in System Settings > General > Login Items when you are done.
+> Since Electron 42 macOS shows notifications only from a signed app. The Electron binary behind `npm start` is unsigned, so its notifications fail silently. To see them, build the app and open the ad-hoc signed `dist/mac-arm64/Battery Life Extender.app`. The first launch of the packaged app turns on Open at login: turn it off in the settings when you are done.
 
 ## Scripts
 
@@ -32,24 +32,25 @@ npm start
 
 ## Project structure
 
-| Path                   | What it does                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| `index.js`             | Electron entry point: starts the tray and checks the battery on an interval      |
-| `src/settings.js`      | Settings window: locations on disk, Show in Finder, Uninstall, version and build |
-| `src/app-info.js`      | Pure helpers behind the settings: locations, build info, trash layout            |
-| `src/preload.js`       | Bridge between the settings page and the main process                            |
-| `src/renderer/`        | Settings page                                                                    |
-| `src/env.js`           | Environment switches for tests: headless mode and an isolated data folder        |
-| `scripts/`             | Build info written before packaging and the local install script                 |
-| `e2e/`                 | End-to-end tests                                                                 |
-| `src/battery.js`       | Reads and parses `pmset -g batt`                                                 |
-| `src/rules.js`         | Decides which notification, if any, the battery state deserves                   |
-| `src/limits.js`        | Thresholds: 15% (plug in) and 97% (unplug)                                       |
-| `src/logic.js`         | Ties the battery reading, the rules and the notifications together               |
-| `src/notification.js`  | Native notifications                                                             |
-| `src/tray.js`          | Menu bar icon and its menu                                                       |
-| `src/auto-launcher.js` | Registers the app as a login item                                                |
-| `src/config.js`        | App name, check interval and icon paths                                          |
+| Path                   | What it does                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `index.js`             | Electron entry point: starts the tray and checks the battery on an interval                     |
+| `src/settings.js`      | Settings window: Open at login, locations on disk, Show in Finder, Uninstall, version and build |
+| `src/login-item.js`    | Open at login: on at the first launch of the packaged app, then as the user set it              |
+| `src/app-info.js`      | Pure helpers behind the settings: locations, build info, trash layout                           |
+| `src/preload.js`       | Bridge between the settings page and the main process                                           |
+| `src/renderer/`        | Settings page                                                                                   |
+| `src/env.js`           | Environment switches for tests: headless mode and an isolated data folder                       |
+| `scripts/`             | Build info written before packaging and the local install script                                |
+| `e2e/`                 | End-to-end tests                                                                                |
+| `src/battery.js`       | Reads and parses `pmset -g batt`                                                                |
+| `src/rules.js`         | Decides which notification, if any, the battery state deserves                                  |
+| `src/limits.js`        | Thresholds: 15% (plug in) and 97% (unplug)                                                      |
+| `src/logic.js`         | Ties the battery reading, the rules and the notifications together                              |
+| `src/notification.js`  | Native notifications                                                                            |
+| `src/tray.js`          | Menu bar icon and its menu                                                                      |
+| `src/auto-launcher.js` | Registers the app as a login item                                                               |
+| `src/config.js`        | App name, check interval and icon paths                                                         |
 
 ## Tests
 

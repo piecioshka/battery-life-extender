@@ -29,7 +29,7 @@ A macOS menu bar app that notifies you about battery health: when the level drop
 - 🪫 Notifies you to plug the charger in when the battery drops below 15%
 - 🔌 Notifies you to unplug it when the battery is almost full (97%)
 - 📍 Lives in the menu bar, no Dock icon, with a small settings window
-- 🚀 Starts automatically after you log in
+- 🚀 Starts automatically after you log in _(turn off "Open at login" in the settings)_
 - 📂 Shows every place it leaves on disk, with a Show in Finder button
 - 🗑️ Uninstalls itself to the Trash, in one dated folder
 

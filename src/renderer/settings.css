@@ -116,6 +116,20 @@ body {
   font-size: 12px;
 }
 
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check-input {
+  margin: 0;
+}
+
+.check-input:disabled + span {
+  opacity: 0.5;
+}
+
 .locations {
   margin: 0;
   padding: 0;
