@@ -10,7 +10,7 @@
     "!**/*.test.js",
     "!e2e/**",
     "!scripts/**",
-    "!screenshots/**",
+    "!docs/**",
     "!tmp/**",
     "!playwright.config.js",
     "!README.md",

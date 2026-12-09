@@ -20,7 +20,7 @@ A macOS menu bar app that notifies you about battery health: when the level drop
 
 </div>
 
-![Battery Life Extender in the menu bar with a low battery notification](./screenshots/hero.png)
+![Battery Life Extender in the menu bar with a low battery notification](./docs/screenshots/menu-bar.png)
 
 ## Features ✨
 
@@ -33,9 +33,9 @@ A macOS menu bar app that notifies you about battery health: when the level drop
 
 ## Screenshots 📸
 
-![Notification about a low battery](./screenshots/demo-battery-low.png)
+![Notification about a low battery](./docs/screenshots/notification-low.png)
 
-![Notification about a full battery](./screenshots/demo-battery-full.png)
+![Notification about a full battery](./docs/screenshots/notification-full.png)
 
 ## Requirements 💻
 
