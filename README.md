@@ -20,6 +20,8 @@ A macOS menu bar app that notifies you about battery health: when the level drop
 
 </div>
 
+![Battery Life Extender: know when to plug in and when to pull out](docs/banner.png)
+
 ![Battery Life Extender in the menu bar with a low battery notification](./docs/screenshots/menu-bar.png)
 
 ## Features ✨
